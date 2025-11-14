@@ -1,0 +1,87 @@
+<!DOCTYPE HTML>
+<html lang="pl">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+    <title>WantedRP - Countdown</title>
+</head>
+
+<body>
+    <div class="container">
+        <video autoplay="" muted="" loop="" playsinline="" preload="auto" id="background-video">
+            <source src="assets/start.mov" type="video/mp4" id="video">
+            Twoja przeglądarka nie obsługuje odtwarzania wideo.
+          </video>
+
+        <img class="logo" src="assets/wantedrp_logo.png">
+
+        <div id="timer">
+            <div class="time-box">
+                <span id="days">00</span>
+                <label>dni</label>
+            </div>
+            <div class="time-box">
+                <span id="hours">00</span>
+                <label>godzin</label>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <label>minut</label>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <label>sekund</label>
+            </div>
+        </div>
+
+        <a class="discord-btn" href="https://discord.com/invite/yxjtcz9XkQ" target="_blank">
+            <img src="assets/discord_icon.png" alt="Discord" class="discord-icon">
+        </a>
+
+    </div>
+
+<script>
+var countDownDate = new Date("Nov 21, 2025 00:00:00").getTime();
+
+var x = setInterval(function() {
+
+  var now = new Date().getTime();
+  var distance = countDownDate - now;
+
+  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById("days").innerHTML = days;
+  document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+  document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+  document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+
+  if (distance < 0) {
+    clearInterval(x);
+    document.getElementById("timer").innerHTML = "DZIŚ PREMIERA";
+  }
+}, 1000);
+
+const hoverSound = new Audio("assets/ludzie.mp3");
+hoverSound.volume = 1.2;
+let hoverLock = false;
+
+const discordBtn = document.querySelector(".discord-btn");
+if (discordBtn) {
+    discordBtn.addEventListener("click", () => {
+        if (!hoverLock) {
+            hoverLock = true;
+            hoverSound.currentTime = 0;
+            hoverSound.play();
+            hoverSound.onended = () => {
+                hoverLock = false;
+            };
+        }
+    });
+}
+</script>
+
+</body>
+</html>
